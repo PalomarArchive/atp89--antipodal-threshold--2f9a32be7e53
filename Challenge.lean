@@ -7,10 +7,23 @@ module
 
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Analysis.Normed.Group.Pointwise
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Algebra.Group.EvenFunction
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Data.Int.Interval
+public import Mathlib.Algebra.Order.Group.Int
+public import Mathlib.Algebra.Order.Group.Defs
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Order.Preorder.Chain
+public import Mathlib.Algebra.Group.Pointwise.Finset.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Algebra.BigOperators.Ring.Nat
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Data.Nat.Log
-
-public import Mathlib.Algebra.Group.EvenFunction
 
 /-!
 Sharp antipodal separation. A query is globally continuous once previous observations
@@ -68,6 +81,7 @@ def DistinguishesAntipodes [Neg X] (S : AdaptiveScheme X) (n : ℕ) (K : Set X) 
 
 end AdaptiveScheme
 open AdaptiveScheme Metric
+noncomputable section
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
@@ -82,6 +96,11 @@ theorem antipodal_threshold {m n : ℕ} (hm : Module.finrank ℝ E = m)
     (∃ S : AdaptiveScheme E, S.DistinguishesAntipodes n (Metric.sphere (0 : E) R)) ↔
       Nat.clog 2 (m + 1) ≤ n := by sorry
 
+end
+end ContMeasurements
+
+namespace ContMeasurements
+open AdaptiveScheme
 variable {X : Type*} [NormedAddCommGroup X]
 
 /-- Every compact symmetric set has an exact test. This version even works in
