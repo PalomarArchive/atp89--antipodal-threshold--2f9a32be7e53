@@ -20,7 +20,7 @@ sources:
     authors: ["Amos Poznanski"]
     type: "original-proof"
     location: "Separation.tex, Theorem 1 and Corollary 2"
-    relationship: "formalizes"
+    relationship: "other"
     note: >-
       The extension develops the common-maximizer construction and combines it
       with existing necessity results. The note discusses an alternative derivation
@@ -37,7 +37,7 @@ sources:
     authors: ["Mario Ullrich"]
     id: "https://github.com/mario-ullrich/Lean-ContMeasurements/tree/d56282b3a994a2564cb509203e277fba822cfd89"
     type: "software"
-    relationship: "adapts"
+    relationship: "background"
     author_endorsement: "not-contacted"
     license: "Apache-2.0"
     note: "Seven upstream modules are included verbatim with their notices. The challenge adapts upstream definitions."
@@ -53,6 +53,10 @@ sources:
     id: "doi:10.1090/proc/17901"
     type: "paper"
     relationship: "background"
+related_formalizations:
+  - id: "PALOMAR-2026-11-27-000012"
+    relationship: "builds-on"
+    note: "The seven cited modules supply Ullrich's model, lower bound and split-cover implication. The new comparison scheme and exact thresholds extend that work."
 status:
   scope: >-
     The three advertised results are proved in Solution.lean. The solution uses the
