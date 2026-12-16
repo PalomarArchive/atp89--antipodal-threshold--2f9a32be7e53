@@ -1,0 +1,75 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{HTML}{123249}
+\definecolor{accent}{HTML}{00675E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\sep}{n_{\rm sep}}
+\newcommand{\heading}[1]{\par\medskip\noindent{\large\color{accent}\bfseries #1}\par\smallskip}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{myheadings}
+\markright{\footnotesize ADAPTIVE CONTINUOUS MEASUREMENTS \hspace{12pt} / \hspace{12pt} RESEARCH NOTE}
+\begin{document}
+{\color{ink}\LARGE\bfseries The exact number of adaptive continuous measurements for antipodal separation\par}
+\medskip
+Amos Poznanski \hfill 16 December 2026
+
+\smallskip
+\textbf{Abstract.} On a compact symmetric subset $K$ of a real normed space avoiding zero, the least number of adaptive continuous scalar observations separating all opposite pairs equals $\lceil\log_2(\gamma(K)+1)\rceil$, where $\gamma$ denotes the Krasnosel'skii genus. The necessity is due to Ullrich. For sufficiency, a binary search locates the largest of a list of odd scores augmented by a zero score. On spheres in dimension $m$ the count is $\lceil\log_2(m+1)\rceil$. This answers the antipodal question in Remark 6 of \cite{U} in the model used there.
+
+\heading{1. Model and sharp threshold}
+After each fixed history of real responses, the next observation is a continuous function of the input $x$ on the ambient space $E$. There is no continuity requirement on the choice as a function of that history. Write $N(x)$ for the transcript of $n$ responses. We require $N(x)\ne N(-x)$ for every $x\in K$. A query may involve many arithmetic operations. Only the number of scalar observations is counted.
+
+For nonempty $K$ as above, $\gamma(K)$ is the least $k$ admitting a continuous odd map $K\to\R^k\setminus\{0\}$. This number is finite. For each $p\in K$ the odd score $\|x+p\|-\|x-p\|$ is nonzero at $p$, and compactness supplies a finite subcover by the nonzero sets. Take $\gamma(\varnothing)=0$.
+
+\textbf{Theorem 1.} An $n$-observation separator exists if and only if $\gamma(K)\le 2^n-1$. Equivalently,
+\[
+  \boxed{\displaystyle \sep(K)=\left\lceil\log_2(\gamma(K)+1)\right\rceil .}
+\]
+
+\textit{Necessity.} The split-cover argument of \cite[Proposition 4 and Lemma 3]{U} gives the bound. The paper states it in finite dimension. Its Lean implementation \cite{L} proves the required implication on compact symmetric sets in normed additive commutative groups. Specifically, a separating scheme gives a cover by $2^n-1$ split sets, from which the distance-difference construction gives an ambient continuous odd map nonzero on $K$. Restrict this map to $K$.
+
+\textit{Sufficiency.} Let $k=\gamma(K)$ and choose an odd witness $g$. Extend its coordinates continuously to $E$ by the Tietze extension theorem, applicable since $K$ is closed in a metric space. Replace each extension $h$ by $(h(x)-h(-x))/2$ to restore oddness without changing its values on $K$. Pad the list of $k$ resulting scores to length $2^n$ with zeros. There is at least one zero score.
+\newpage
+\heading{2. The comparison rule}
+At a node split the remaining indices into equal halves $L,R$. Observe
+\[
+ q_{L,R}(x)=\max_{i\in L}s_i(x)-\max_{i\in R}s_i(x).
+\]
+Keep $L$ when the answer is nonnegative, and $R$ otherwise. Both maxima are continuous for each fixed history. The retained set always contains a global maximizer, including when both halves tie. After $n$ responses the remaining index is a maximizer.
+
+Equal transcripts for $x$ and $-x$ would select the same index. By oddness it would be both a maximizer and a minimizer at $x$. All scores would be equal, hence zero because of the padding. This contradicts $g(x)\ne 0$. The empty set is immediate. $\square$
+
+\textbf{Corollary 2.} In an $m$-dimensional real normed space, for $m\ge1$, the number of observations required on any sphere centered at the origin of positive radius is exactly $\lceil\log_2(m+1)\rceil$. One scheme attains this simultaneously on every such sphere.
+
+\textit{Proof.} Take the scores to be the coordinates in a linear chart, padded by zeros. These functionals are continuous in every finite-dimensional norm. The proof above works for every nonzero vector. Conversely, if $2^n\le m$, Ullrich's Theorem 1 forces a coincident pair. $\square$
+
+Thus when $m$ is not a power of two, $\lceil\log_2 m\rceil$ observations suffice. When $m$ is a power of two, an additional observation is necessary. For example, in dimension three compare $\max(x_1,x_2)$ with $\max(x_3,0)$ and then compare the two entries of the winning pair.
+
+\heading{3. Stability and the role of the zero score}
+For a fixed list let $a$ be the minimum on $K$ of the difference between the largest and smallest scores. If $K$ is nonempty then $a>0$ by compactness, oddness of the scores, the zero entry and the nonvanishing witness. If every scalar reading is perturbed by at most $\eta$, the retained maximum can decrease by at most $\eta$ at each step. A leaf common to noisy runs on $x$ and $-x$ must have score within $n\eta$ of both extremes. Thus $2n\eta<a$ rules out any common leaf, even with adversarial errors. This statement concerns the fixed normalization of the scores.
+
+Omitting the zero entry can destroy separation. For a list comprising only the $2^n$ coordinates, a nonzero constant vector and its negative give zero differences at every node. The zero entry prevents precisely this obstruction. Also, the complete transcript need not depend continuously on $x$. Imposing that stronger condition would change the problem.
+\newpage
+\heading{4. Relation to earlier work}
+Bisection with continuous tests appears in the adaptive recovery literature \cite{KNU,KNPU}. In particular, Theorem 3 of \cite{KNPU} supplies an alternative route to sufficiency. Normalize an odd witness into the Euclidean unit sphere in $\R^k$. For $k\ge 2$ a regular simplex of $k+1$ unit vectors $v_i$ has inradius $1/k$. Hence for any unit $u$ some $\langle u,v_i\rangle\ge 1/k$, so
+\[
+ \min_i\|u-v_i/k\|_2\le\sqrt{1-1/k^2}<1.
+\]
+For $k=1$ the two endpoints suffice. When $2^n\ge k+1$, the entropy bound in \cite{KNPU} at zero noise then permits a worst error strictly below one on the normalized image. Such a scheme distinguishes opposite vectors. Tests on $K$ can be extended separately at each fixed history. This explains why the upper implication also follows by combining earlier results. The direct max-comparison proof avoids approximating the witness and uses only the signs of the responses.
+
+For $m\ge2$ the same simplex argument applies on the Euclidean unit ball. Use the $m+1$ linear scores $\langle x,v_i\rangle$, padding with duplicate scores if needed. Output $v_j/m$ at a maximizing index. For $r=\|x\|_2\le1$ the squared error is bounded by $r^2-2r/m^2+1/m^2\le 1-1/m^2$. The comparison scheme therefore improves on error one. No claim is made here of optimal error among unrestricted real-valued reconstructions, or of recovery to arbitrary precision.
+
+\heading{5. Formal scope and provenance}
+The companion Lean development verifies the global separator, the sphere equivalence and the compact-set equivalence with an ambient odd map, using the existing formalization \cite{L}. The extension from an intrinsic witness, the stability estimate and the Euclidean application are paper arguments. The mathematical construction and Lean extension were developed with OpenAI ChatGPT and Codex assistance. No priority claim or external endorsement is assumed.
+
+{\small
+\begin{thebibliography}{4}
+\bibitem{U} M. Ullrich, \emph{A Borsuk--Ulam theorem for adaptive continuous measurements}, arXiv:2610.33781v1 (2026), Theorem 1, Lemma 3, Proposition 4 and Remark 6.
+\bibitem{L} M. Ullrich, \emph{Lean-ContMeasurements}, github.com/mario-ullrich/Lean-ContMeasurements, revision \texttt{d56282b3a994a2564cb509203e277fba822cfd89}.
+\bibitem{KNU} D. Krieg, E. Novak and M. Ullrich, \emph{How many continuous measurements are needed to learn a vector?}, doi:10.1090/proc/17901.
+\bibitem{KNPU} D. Krieg, E. Novak, L. Plaskota and M. Ullrich, \emph{Noisy nonlinear information and entropy numbers}, arXiv:2510.23213, Theorem 3, doi:10.1007/s00041-026-10249-z.
+\end{thebibliography}}
+\end{document}

@@ -1,0 +1,115 @@
+version: "v0.4"
+project:
+  name: "Exact antipodal separation by adaptive continuous measurements"
+  description: >-
+    On every origin-centered positive-radius sphere in a real normed space of finite
+    dimension m, exactly ceil(log2(m+1)) continuous adaptive measurements are needed to
+    distinguish each opposite pair. A binary search among coordinate scores padded by
+    zeros works simultaneously for every nonzero input. On a compact symmetric set
+    the exact criterion is existence of an ambient continuous odd map to R^(2^n-1)
+    avoiding zero on the set. This addresses separation, with no arbitrary-precision
+    recovery claim.
+  authors: ["Amos Poznanski"]
+  responsible_maintainers: ["Amos Poznanski"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.FA", "math.NA"]
+  msc2020: ["65Y20", "55M20", "41A46"]
+sources:
+  - title: "The exact number of adaptive continuous measurements for antipodal separation"
+    authors: ["Amos Poznanski"]
+    type: "original-proof"
+    location: "Separation.tex, Theorem 1 and Corollary 2"
+    relationship: "formalizes"
+    note: >-
+      The extension develops the common-maximizer construction and combines it
+      with existing necessity results. The note discusses an alternative derivation
+      from earlier entropy bounds. No claim to priority for bisection is made.
+  - title: "A Borsuk-Ulam theorem for adaptive continuous measurements"
+    authors: ["Mario Ullrich"]
+    id: "arXiv:2610.33781"
+    type: "paper"
+    location: "Theorem 1, Lemma 3, Proposition 4, Remark 6"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "The lower bound and split-cover implication are due to Ullrich. Remark 6 poses the question."
+  - title: "Lean-ContMeasurements"
+    authors: ["Mario Ullrich"]
+    id: "https://github.com/mario-ullrich/Lean-ContMeasurements/tree/d56282b3a994a2564cb509203e277fba822cfd89"
+    type: "software"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    license: "Apache-2.0"
+    note: "Seven upstream modules are included verbatim with their notices. The challenge adapts upstream definitions."
+  - title: "Noisy nonlinear information and entropy numbers"
+    authors: ["David Krieg", "Erich Novak", "Leszek Plaskota", "Mario Ullrich"]
+    id: "doi:10.1007/s00041-026-10249-z"
+    type: "paper"
+    relationship: "background"
+    location: "Theorem 3"
+    note: "An earlier bisection bound provides a second route to sufficiency using a simplex cover."
+  - title: "How many continuous measurements are needed to learn a vector?"
+    authors: ["David Krieg", "Erich Novak", "Mario Ullrich"]
+    id: "doi:10.1090/proc/17901"
+    type: "paper"
+    relationship: "background"
+status:
+  scope: >-
+    The three advertised results are proved in Solution.lean. The solution uses the
+    upstream model, lower bound and split-cover lemmas in the two vendored directories.
+    The separate robustness estimate and reconstruction discussion are informal only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI GPT-6"]
+      framework: "OpenAI ChatGPT and Codex"
+      tool_setup: >-
+        AI-assisted proof development, source review, Lean 4 compilation, diagnostics,
+        axiom inspection and exact arithmetic stress tests. No trained weights entered
+        the proof. Nested Evo-QFON experiments motivated the research question.
+      prompting_notes: >-
+        The human maintainer directed the research programme, requested verification
+        and authorized publication. The agent produced the analytical argument,
+        Lean extension, tests and manuscript.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+    - method: "agent"
+      models: ["Claude Opus 5", "Claude Fable 5.1"]
+      framework: "Claude Code"
+      tool_setup: "Upstream work only, as reported by Mario Ullrich in his Palomar metadata."
+  spend_usd: "subscription-based"
+  notes: "AI assistance was extensive. Attribution of the prior work follows its own project metadata."
+fidelity:
+  divergences: >-
+    Each measurement is continuous on the ambient space for fixed history.
+    The formal compact-set result uses an ambient odd map, including the empty
+    set and sets containing zero. The passage to intrinsic genus via extension
+    on compact sets is given in the accompanying paper. Neither the general
+    Tietze extension step nor the Euclidean reconstruction error is claimed as a Lean result.
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: "Kernel checked and tested. No external human peer review or endorsement is claimed."
+alignment:
+  namespace: "ContMeasurements"
+  statements:
+    - source: "Separation.tex, construction and Corollary 2"
+      lean: "ContMeasurements.exists_global_antipode_separator"
+      module: "Solution"
+      status: "proved"
+      note: "One scheme separates all nonzero inputs in dimension less than 2^n."
+    - source: "Separation.tex, Corollary 2"
+      lean: "ContMeasurements.antipodal_threshold"
+      module: "Solution"
+      status: "proved"
+      note: "Every sphere of radius R > 0 admits separation if and only if ceil(log2(m+1)) <= n."
+    - source: "Separation.tex, Theorem 1, ambient odd-map form"
+      lean: "ContMeasurements.separator_iff_odd"
+      module: "Solution"
+      status: "proved"
+      note: "The compact symmetric set admits separation exactly when an ambient odd map into 2^n - 1 real coordinates avoids zero on it."
+acknowledgements: "Mario Ullrich's Lean-ContMeasurements and Mathlib supply the formal foundations. No endorsement is implied."
